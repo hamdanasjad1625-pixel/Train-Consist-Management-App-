@@ -3,6 +3,9 @@ import java.util.Set;
 
 public class TrainConsistApp {
 
+    private TrainConsistApp() {
+    }
+
     public static void main(String[] args) {
 
         System.out.println("=== Train Consist Management App ===");
@@ -23,5 +26,9 @@ public class TrainConsistApp {
         // Display unique bogie IDs (duplicates removed automatically)
         System.out.println("\nUnique Bogie IDs (duplicates removed automatically):");
         System.out.println(bogieIds);
+    }
+
+    public static TrainConsistApp createTrainConsistApp() {
+        return new TrainConsistApp();
     }
 }
