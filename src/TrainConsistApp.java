@@ -1,8 +1,8 @@
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
-// Class representing a passenger bogie
+// Bogie class (same as UC7)
 class Bogie {
     private String name;
     private int capacity;
@@ -34,23 +34,24 @@ public class TrainConsistApp {
 
         // Create a list of passenger bogies
         List<Bogie> passengerBogies = new ArrayList<>();
-
-        // Add bogies with capacities
         passengerBogies.add(new Bogie("Sleeper", 72));
         passengerBogies.add(new Bogie("AC Chair", 56));
         passengerBogies.add(new Bogie("First Class", 50));
+        passengerBogies.add(new Bogie("Executive", 80));
 
-        System.out.println("\nPassenger bogies before sorting:");
-        for (Bogie bogie : passengerBogies) {
-            System.out.println(bogie);
-        }
+        System.out.println("\nAll passenger bogies:");
+        passengerBogies.forEach(System.out::println);
 
-        // Sort bogies by capacity using Comparator
-        passengerBogies.sort(Comparator.comparingInt(Bogie::getCapacity));
+        // UC8: Filter bogies with capacity > 60 using Stream API
+        List<Bogie> highCapacityBogies = passengerBogies.stream()
+                .filter(b -> b.getCapacity() > 60)  // filter condition
+                .collect(Collectors.toList());      // collect results into a new list
 
-        System.out.println("\nPassenger bogies after sorting by capacity (ascending):");
-        for (Bogie bogie : passengerBogies) {
-            System.out.println(bogie);
-        }
+        System.out.println("\nPassenger bogies with capacity > 60:");
+        highCapacityBogies.forEach(System.out::println);
+
+        // Original list remains unchanged
+        System.out.println("\nOriginal bogie list remains unchanged:");
+        passengerBogies.forEach(System.out::println);
     }
 }
